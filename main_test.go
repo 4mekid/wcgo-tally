@@ -58,3 +58,10 @@ func TestParseArgsRejectsUnknownFlag(t *testing.T) {
 		t.Fatal("parseArgs accepted an unknown flag")
 	}
 }
+
+func TestTopWordsLimitZero(t *testing.T) {
+	got := TopWords(map[string]int{"a": 1}, 0)
+	if len(got) != 0 {
+		t.Errorf("got %d rows, want 0", len(got))
+	}
+}
